@@ -1,0 +1,15 @@
+1. Análisis General
+Rápido solo (12879 ms) sirve como base de comparación.
+Rápido + Inserción con k pequeño (5-50) mejora el tiempo ligeramente, lo cual es esperable porque la inserción es eficiente en pequeñas secciones.
+A medida que k crece, el tiempo aumenta drásticamente. Esto es lógico porque el método de inserción tiene peor rendimiento en segmentos más grandes.
+2. ¿Por qué k > 50 empeora el tiempo?
+La ordenación por inserción es O(n²) en el peor caso, por lo que si los subarrays son grandes (k = 500 o k = 1000), el algoritmo pierde eficiencia.
+En estos casos, se está usando inserción en trozos demasiado grandes, lo que hace que el algoritmo global sea más lento.
+3. ¿Cuál sería el mejor k?
+Parece que los mejores valores están entre k=5 y k=50.
+k=5 es el más rápido (11775 ms), pero k=20 (11835 ms) también es muy eficiente.
+A partir de k=100, el rendimiento cae significativamente.
+4. Conclusión
+Sí, los tiempos tienen sentido. La combinación de QuickSort con Inserción mejora el rendimiento cuando k es pequeño.
+El mejor k parece estar entre 5 y 50.
+Evitar k demasiado grande (k ≥ 100). La inserción pierde eficiencia en grandes segmentos.
